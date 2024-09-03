@@ -7,7 +7,7 @@ The training consists of the following chapters:
 1. Introduction to Linux
 1. Quality control and data preprocessing
 1. [De Novo nuclear genome assembly](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/DeNovoNuclearGenomeAssembly)
-1. Plastid assembly
+1. [Plastid assembly](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/PlastidAssembly)
 1. Sequence annotation
 1. Phylogenetic trees
 
