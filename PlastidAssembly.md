@@ -70,7 +70,9 @@ Let’s get assembly stats for these paths.
 
 ```
 $ quast -o quast_ptgaul -t 36 –-labels path1,path2 path1.fasta path2.fasta
+
 $ cd quast_ptgaul
+
 $ google-chrome report.html 
 ```
 
