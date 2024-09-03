@@ -19,6 +19,7 @@ Along with the fastq file, other data that ptGAUL will require is the database. 
 
 ```
 $ cd NERC_training/plastid_assembly/
+
 $ ls plastid_DB
 ```
 
@@ -61,6 +62,7 @@ Let’s see if ptGAUL has managed to stitch these contigs and generate a circula
 
 ```
 $ cd ../ptGAUL_final_assembly/
+
 $ ls
 ```
 
@@ -72,7 +74,8 @@ $ cd quast_ptgaul
 $ google-chrome report.html 
 ```
 
-Usually, the stats for both paths are the same. **What does yours look like? **
+Usually, the stats for both paths are the same. 
+**What does yours look like? **
 
 
 
