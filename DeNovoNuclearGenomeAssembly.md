@@ -19,7 +19,9 @@ We will be using the FASTQ data for the sample sequenced by you.  We have filter
 
 ```
 $ mkdir nuclear_assembly 
+
 $ cd nuclear_assembly
+
 $ ln -s NERC_training/QC/<YOUR_FASTQ_FILE>
 ```
 
@@ -92,7 +94,9 @@ We will explore samtools to get the mapping stats and perform other operations s
 
 ```
 $ samtools index minimap2_wtdbg2_sorted.bam
+
 $ samtools flagstat minimap2_wtdbg2_sorted.bam > minimap2_wtdbg2_sorted.bam.stat
+
 $ cat minimap2_wtdbg2_sorted.bam.stat
 ```
 
@@ -127,6 +131,7 @@ QUAST produces many reports, summary tables and plots for exploration of assembl
 
 ```
 $ cd quast
+
 $ google-chrome report.html &
 ```
 
