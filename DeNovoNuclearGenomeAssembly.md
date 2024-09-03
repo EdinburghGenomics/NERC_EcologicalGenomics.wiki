@@ -20,7 +20,7 @@ We will be using the FASTQ data for the sample sequenced by you.  We have filter
 ```
 $ mkdir nuclear_assembly 
 $ cd nuclear_assembly
-$ ln -s ../QC/<YOUR_FASTQ_FILE>
+$ ln -s NERC_training/QC/<YOUR_FASTQ_FILE>
 ```
 
 ## 3. Generate _de novo_ genome assembly
