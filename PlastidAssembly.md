@@ -75,7 +75,7 @@ $ google-chrome report.html
 ```
 
 Usually, the stats for both paths are the same. 
-**What does yours look like? **
+**What does yours look like?**
 
 
 
