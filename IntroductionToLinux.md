@@ -193,4 +193,60 @@ Below is a small part of the directory structure on our system.
 
 # ADD FILE SYSTEM IMAGE
 
+To identify any file or directory we can give an **absolute path** to that file by starting from the root and working down. These paths are written as a list of directory names separated by forward-slash characters.
 
+In the command above, for example, _/mnt/s3fs/tar/linux_course.tar.xz_ refers to a file named **linux_course.tar.xz** within a **tar** subdirectory within a **s3fs** subdirectory within a **mnt** subdirectory which lives in the “**/**” directory. (As it happens, the **s3fs** subdirectory is on a shared network drive. In Linux, all files are accessed within the same hierarchical structure, no matter what physical disk they are stored on.)
+
+To avoid having to type out the full path to every file you work with, the shell maintains a current **working directory** and any commands, like ls, will run in that context.
+
+```
+$ pwd
+/home/training
+```
+
+“pwd” means “print working directory”. When you first start a shell, your **working directory** will be your **home directory**. In our case this is _/home/training_. That is, the **training directory** within the **home directory** within the **root directory**.
+
+Note that, although there is a directory named simply **home**, this is **not** your home directory, but **/home/training** is!
+
+If you refer to the name of a file or directory and don’t start the path with a “**/**” then Linux will resolve the path **relative to** the working directory. So the following commands do the same thing.
+
+```
+$ ls /home/training/Linux
+Downloads		mouse_exons.bed	Mus_musculus_snps_19_1_20000000.vcf	sequence_alignment	drosophila_species.txt	toy.sam	drosophila_species_cleaned.txt
+$ ls Linux
+Downloads	mouse_exons.bed	Mus_musculus_snps_19_1_20000000.vcf  sequence_alignment	drosophila_species.txt	toy.sam	drosophila_species_cleaned.txt
+```
+
+***
+**Best practices for choosing good file and directory names**
+
+1. Everything in Linux is **case sensitive**. If in doubt, stick to **lower case**.
+The filename _myfile_ is not the same as _Myfile_, _MyFile_, or _myFile_. Similarly, typing the command pwd is different to typing PWD.
+
+2. File and directory names should **only contain letters, numbers, hyphens, underscores**, and **full stops**.
+
+3. File and directory names should **not contain any spaces**.
+
+In contrast to graphical environments, the command-line interface can become cumbersome when your file names contain spaces or special characters. For example, the shell will split the filename my file.txt to be two arguments, i.e. "my" and "file.txt". To use this filename, you will need to enclose the entire filename in quotation marks or escape the space with a backslash, so that the shell understands that the space is part of the name:
+
+```
+"my file" or my\file
+```
+
+So, it’s best to try to avoid spaces and unusual characters altogether, even though Linux will not prevent you from putting them into file names.
+***
+
+In this section we have learned the following command:
+
+|Command |Description|
+|-- | --|
+|pwd |print working directory|
+
+And the following concepts:
+
+|Concept |Description|
+|-- | --|
+|Home directory |The place in the filesystem heirarchy where a given user on a Linux system keeps their own files|
+|The root directory - "/" |The top of the unified file system hierarchy|
+|Absolute path - e.g. "/home/training" |The location of a file, fully specified by starting at the root directory|
+|Relative path - e.g. "Linux/toy.sam" |A file location not beginning with "/" is interpreted relative to the current working directory|
