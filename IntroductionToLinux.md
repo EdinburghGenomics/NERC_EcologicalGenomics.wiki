@@ -167,6 +167,30 @@ In this section we have learned the following commands:
 |man _command_ |show manual page for _command_|
 |[Ctrl]+[C] |kill the current job|
 
+## 3. Files and directories
 
+➔	Before continuing, we need to ensure some sample files are in place. 
+
+➔	Run the following command:
+
+```
+$ tar -xvaf /mnt/s3fs/tar/linux_course.tar.xz
+
+Linux/
+Linux/Downloads/
+Linux/Downloads/Mus_musculus.GRCm38.dna.chromosome.Y.fa.gz
+Linux/Downloads/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
+Linux/Downloads/SRR026762.fastq.gz
+…
+```
+
+You should see a list of files being unpacked and copied, as above. If you get an error, check that you typed the command exactly as shown, including the spaces. Remember you can recall the command using the up arrow to edit it. It’s not a problem if you run this command more than once.
+
+Files on the Linux system are grouped into **directories** (also known as folders, just as in a Windows or Mac environment). The directories are arranged in a hierarchical tree structure. At the top is the **root directory** “/” that holds everything else. The root directory contains **files** and **subdirectories**. The subdirectories in turn can contain files and subdirectories, and so on.
+
+Below is a small part of the directory structure on our system.
+
+
+# ADD FILE SYSTEM IMAGE
 
 
