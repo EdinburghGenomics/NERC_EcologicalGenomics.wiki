@@ -118,3 +118,55 @@ In this section we have learnt the following commands:
 |command line history |Use the up arrow to recall previous commands, and the left and right arrows to edit the command|
 
 
+## 2. Getting help within the shell
+
+There are several ways to find out what a command does and what options are available for that command.
+
+Most commands can be run with the **--help** or **-h** option to get a brief description of the command, e.g.:
+```
+$ ls --help
+```
+
+Some commands don't have a _--help_ or _-h_ option. For these commands you can try the **help** function instead:
+```
+$ help cd
+$ help help
+```
+
+If you run the second of those you will see that **help** “Display[s] information about builtin commands.” So it only tells you what Bash knows about the command, and Bash itself only knows about basic commands.
+```
+$ man ls
+```
+
+The man command opens up a **manual page** (or "manpage”) for a particular command. Manpages generally contain more detailed information than you’ll get with the _--help_ or _-h_ flags, plus you can get information on just about any command on the system.
+
+You can scroll through the man page one line at a time using the [_Down arrow_] and [_Up arrow_] keys, or one screen at a time using the [_Page Down_] key or space bar, and the [_Page Up_] or [_B_] key.
+
+You can search in the manpage by typing a / followed by your search term and pressing [_Enter_]. This will highlight all occurrences of your search term in the manpage. You can use [_N_] and [_Shift_]+[_N_] to jump forwards and backwards between the highlighted occurrences.
+
+Some manpages are more informative than others, but one tip when encountering a new command is to skip down to the bottom, as there are often examples of how to use the command near the end.
+
+**To quit the manpage, use the [Q] key.** ([_Ctrl_]+[_C_] doesn't work in this case)
+
+***
+**Stopping a command with [Ctrl]+[C]**
+
+When you want to kill (ie. quit immediately from) a job you’re running in the terminal, use the [Ctrl]+[C] key combination.
+
+Often this key combination fixes the problem when your terminal stops responding or when for some reason you’ve lost the command prompt. It can also be used to quickly abandon the current command you are typing and bring up a fresh prompt.
+
+Note that in many applications like word processors this key combination is used to copy text, but in the shell it is used to stop programs.
+***
+
+In this section we have learned the following commands:
+
+|Command |Description|
+|-- | --|
+|_command_ --help |show help for _command_|
+|help _command_ |show help for _command_|
+|man _command_ |show manual page for _command_|
+|[Ctrl]+[C] |kill the current job|
+
+
+
+
