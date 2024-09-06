@@ -435,3 +435,160 @@ dev:  ../../dev
 training: .
 Linux: Linux
 ```
+
+## 5. Moving, copying and deleting files
+***
+**Reminder**
+Make sure that you are in the directory _~/Linux_ when starting a new chapter, unless it’s explicitly stated that you have to be in another directory!
+```
+$ cd ~/Linux
+```
+***
+
+Now we will have a look at how to create, copy, move, and remove files and directories within the shell. 
+
+First create two new directories, temp1 and temp2, using the **mkdir** (make directory) command:
+```
+$ mkdir temp1 temp2
+```
+And check whether the directories have indeed been crated:
+```
+$ ls
+temp1  temp2 ...
+```
+
+Change to the _temp1_ directory:
+```
+$ cd temp1
+```
+
+Create two (empty) files, _myfile1.txt_ and _myfile2.txt_, using the **touch*** command:
+```
+$ touch myfile1.txt myfile2.txt
+```
+And check whether the files have been created
+```
+$ ls
+myfile1.txt  myfile2.txt
+```
+
+Files can be copied using the **cp** (copy) command:
+```
+$ cp myfile1.txt ~/Linux/temp2
+```
+
+Because we copied it, the _temp1_ directory still contains the file _myfile1.txt_:
+```
+$ ls
+myfile1.txt  myfile2.txt
+```
+
+Files can be moved using the **mv** move) command:
+```
+$ mv myfile2.txt ~/Linux/temp2
+```
+Because we moved it, the _temp1_ directory doesn't contain the file _myfile2.txt_ anymore:
+```
+$ ls
+myfile1.txt
+```
+
+The _mv_ command is also the command we use to **rename** files:
+```
+$ mv myfile1.txt myfile1_renamed.txt
+$ ls
+myfile1_renamed.txt
+```
+
+***
+**Specifying the _cp_ and _mv_ targets**
+
+The _cp_ and _mv_ commands are entered in the format:
+```
+command source target   (e.g. cp myfile1.txt ../temp2)
+```
+ 
+Note that:
+If the target is an **existing directory**, the command will create a file with the same name as the source in the target directory. In this case you may have multiple source files.
+
+If the target is an **existing file**, the command will **overwrite** the target file.
+
+If the target **does not exist**, the command will create a new file with that name.
+***
+
+Files can be removed using the **rm** (remove) command:
+```
+$ rm myfile1_renamed.txt
+$ ls
+```
+
+Go back to the directory _~/Linux_:
+```
+$ cd ~/Linux
+
+```
+Directories can be removed using the **rmdir** (remove directory) command. However, _rmdir_ can only remove empty directories.
+
+Thus, directory temp1 can be removed:
+```
+$ rmdir temp1
+$ ls
+temp2
+```
+
+But directory _temp2_ cannot be removed in this way, as it contains two files:
+```
+$ rmdir temp2
+rmdir: failed to remove 'temp2': Directory not empty
+
+$ls
+temp2
+```
+
+***
+**No new is good news**
+
+You'll see that the above _rmdir_ command showed an error message, but the previous commands (_touch, rm, mv, cd, rmdir_) just returned straight to the prompt. This is a tenet of the classic UNIX design - if a command worked as expected and has nothing unusual to report it says nothing. The core system commands all follow this pattern.
+
+Often you can add a **-v** flag to get a verbose output, saying what was done.
+***
+
+One way to remove a non-empty directory is to first remove all the files it contains using _rm_, and then the directory itself using _rmdir_.
+
+A quicker way is to remove the directory and its contents in one go using _rm_ with the **-r** (i.e. recursive) option:
+```
+$ rm -r temp2
+$ls
+```
+
+So, _rmdir_ may seem redundant but it is safer than _rm -r_, in that it will never remove any files, only empty folders.
+
+In this section we have learned the following commands:
+|Command |Description|
+|-- |-- |
+|mkdir _dir1_ [_dir2..._] |create directory _dir1_ [_dir2..._]|
+|touch _file1_ [_file2..._] |create empty file _file1_ [_file2..._]|
+|cp _file1_ _dir1_ |copy _file1_ to _dir1_|
+|mv _file1_ _dir1_ |move _file1_ into _dir1_|
+|mv _file1_ _file2_ |rename _file1_ to _file2_|
+|rmdir _dir1_ [_dir2..._] |remove empty directory _dir1_ [_dir2..._]|
+|rm _file1_ [_file2..._] |remove _file1_ [_file2..._]|
+|rm -r _dir1_ [_dir2..._] |recursively remove directory _dir1_ [_dir2..._] and its contents|
+
+***
+**WARNING**
+
+_When you remove or overwrite files from the command-line, they are gone. Forever. They are not put in a Trash or Recycle bin like in a graphical environment, so there is no easy way to get them back!_
+
+You can of course make your own ~/Trash directory and move things to there instead of deleting them, then empty out the trash when you are sure. This is good practise.
+
+You can also manipulate files via the Graphical User Interface (GUI) browser (we won't tell!) but this may not always be available, and when you are already in the right directory in your shell it is quicker to type a command than navigate in the GUI.
+
+Finally you can add the -i flag to cp, mv and rm so you will be specifically asked if you really want to remove each file. “-i” here is short for “interactive” On some systems this may be set as the default, but you should never rely on it.
+
+Get into the habit of using the safe rmdir when you think the directory is empty, and triple-checking whenever you use  rm -r. A “classic mistake” is to type something like: 
+ $ rm -r ~/myproject /temp_files. 
+
+That extra space in the command means the entire ~/myproject directory is going to silently vanish, followed by an error message saying that /temp_files cannot be found.
+The danger is especially high if you are in a root shell (an administrative shell where file permissions, as described below, are not enforced). People have destroyed their whole systems with a single mistyped rm -r command. After this, recovery from backup is the only option.
+***
