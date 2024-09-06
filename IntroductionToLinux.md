@@ -1035,3 +1035,85 @@ D. Elmo Hardy was a busy man!
 ***
 **grep** does a lot more than searching for simple fixed strings. It supports a powerful pattern language called **regular expressions** - grep is short for “global regular expression print”. Learning regular expressions is beyond the scope of todays course but they are well worth knowing about and there is more info in the bonus workbook.
 ***
+
+## 12. Installing software with Bioconda
+
+It’s time to use some dedicated bioinformatics software to look at the quality of the raw sequence data. So far, we’ve been using core tools that come with the Linux distribution, and there are also a bunch of extra tools installed on the teaching VMs for you, but often in bioinformatics you’ll need to install your own software. Installing software can be surprisingly problematic, and the Bioconda project exists to try and make it easier by maintaining a catalogue of thousands of free software packages.
+
+You can find the Bioconda home page at https://bioconda.github.io/ 
+
+To get it set up on the VM, we’re going to use some slightly different instructions compared to those on the official Bioconda site, because we think these work better. We’ll use an installer that bundles two programs called **conda** and **mamba**. In the command shell:
+```
+$ cd
+$ wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh
+...
+Saving to: ‘Mambaforge-Linux-x86_64.sh’
+...
+$ bash Mambaforge-Linux-x86_64.sh
+```
+
+The **wget** command above downloads files from the web on the command line. You could also obtain this file by using a web browser search for “mambaforge” then follow the links to find the download. Sadly, tab completion cannot help with web links, so be careful typing the address.
+
+Accept the licence (press space to scroll through it) and press Enter to accept the default install location. When asked if you want to “run conda init” say “yes”.
+
+***
+If you miss this last option it’s not really a problem. Just run this at the shell prompt:
+```
+$ mambaforge/bin/conda init
+```
+***
+
+Note the advice to “close and re-open your current shell”. Do this now. Your prompt should now start with “(base)” indicating that conda+mamba is working.
+
+### 12.1 Setting up Bioconda and installing the packages
+
+There are some setup instructions on https://bioconda.github.io/, but because we’re using Mamabaforge we only need to run one of the commands:
+```
+$ conda config --add channels bioconda
+```
+You shouldn’t see any output from this command.
+
+This setup only has to be done once, and after this Mamabaforge will be ready to install bioinformatics packages using the mamba installer. We’ll install part of the NanoPack toolset .
+```
+$ mamba install nanocomp==1.21.0 nanoplot==1.41.0 chopper==0.5.0 pandas==1.5.3
+```
+
+Mamba will have a think about what dependent packages it needs to make all this work. This takes about 2 minutes. Press Y to download and install everything. Sometimes, mamba will decide it can’t make all the packages play nicely together, but in this case it should all be fine. There may well be more recent versions of the nanocomp/nanoplot packages available but we’ve tested these versions for this course.
+
+***
+You might well be wondering what “pandas==1.5.3” has to do with anything in the command above. Pandas is an extension to the Python language for data science, and is needed by the NanoPlot tool we want to run. When testing the course materials we discovered that Mamba was installing Pandas 2.0 and this is incompatible with NanoPlot 1.41, resulting in the program crashing. The workaround is to tell Mamba explicitly to install the older version of Pandas.
+
+At some point soon this will likely be fixed, but for now we have this workaround. It’s not uncommon to hit such snags with bioinformatics software, and the solution for a new bioinformatician is to not be disheartened and make use of on-line forums to access help and find solutions.
+***
+
+Now we can try running the commands:
+```
+$ NanoComp -–help
+$ NanoPlot --help
+```
+
+This reassures us the programs were installed and the commands are available. Even though we only asked for NanoComp, the NanoPlot package has been installed as a dependency.
+To see where the programs actually got installed, we can use the **which** command.
+```
+$ which NanoPlot
+/home/training/mambaforge/bin/NanoPlot
+$ echo $PATH 
+/home/training/mambaforge/bin:/home/training/mambaforge/condabin:/home/training/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+```
+
+So the NanoPlot program has gone into the mambaforge/bin directory in /home/training. The reason that we can run this program without typing the full location into the command is that Conda has added this directory to the default PATH, and we can see what the PATH is by running the second command.
+
+The PATH setting in the shell is a list of locations, separated by colons. You’ll see that each is an absolute path to a place where the shell can look for programs. All the programs we’ve run so far, including Bash itself, are in one of these directories, or else they are built into the Bash shell.
+```
+$ which ls
+/bin/ls
+$ which bash
+/bin/bash
+$ which less
+/usr/bin/less
+$ which cd
+$ type cd
+cd is a shell builtin
+```
+
+A final thing to note is that the Conda system installed everything within the home directory, and thus did not require administrator level access. On these VMs you are the only user, but many Linux systems are shared and the ability to install your own software without affecting other users or needing the administrator password can be very useful.
