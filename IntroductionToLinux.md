@@ -903,3 +903,74 @@ In this section we have learned the following commands:
 |gzip _file.gz_ |compress _file_ to _file.gz_|
 |zcat _file.gz_	|output content of _file.gz_|
 |tar -xvaf _file.tar.gz_ |extract _file.tar.gz_ listing the files as they are extracted|
+
+## 10. Pipes and redirects
+
+Some of the real power of the Linux shell comes from the ability to string commands together to form "shell pipelines".
+
+With the | (pipe) operator (which you can find on most keyboards at the bottom left next to the [_Shift_] key), the output of one command, written on the left of the pipe, can be used as input for another command, placed on the right of the pipe. The intermediate output is never saved to disk, it is passed directly from one command to another.
+
+For example, if you want to count up the number of lines in a gzipped FASTQ file (see previous chapter) you can do this by first using **zcat** to get the real uncompressed content of the file, and then **piping** the output of **zcat** into **wc** to count the lines in the file:
+```
+$ zcat ~/Linux/sequence_alignment/6991_1.fastq.gz | wc -l
+```
+If you simply run **wc** on the original file, you'll get a result but it will be nonsense as wc does not know how to decompress the file before counting the contents. You might think that the **wc** command should be enhanced to work on gzipped files, as with **less**, but with pipes there is no need; you can simply join the commands together to make your own.
+
+With the > (redirect) operator, the output of a command can be saved in a file, rather than being shown in the terminal.
+
+For a simple example, let’s say we want to create a file _'my_commands.txt'_, that contains the text “My commands:”, followed by the contents of our command history.
+
+To this end, first write a line saying _“My commands:”_ to a new file. This can be done using the **echo** command, which simply prints out any text that you give it, then redirect this to the file:
+```
+$ echo My commands: > my_commands.txt
+```
+To check this text really is in the my_commands.txt file, cat it to the screen:
+```
+$ cat my_commands.txt
+My commands:
+```
+
+If we now add the contents of our command history to the file using the > operator, it turns out that the original content of the file is overwritten and the first line is gone:
+```
+$ history > my_commands.txt
+$ head my_commands.txt
+    1 echo Hello World!
+    2 ls
+    3 history
+    ...
+```
+
+To add output to the contents of an already existing file without overwriting it, we should use the >> (append) operator instead:
+```
+$ echo My commands: > my_commands.txt
+$ history >> my_commands.txt
+$ head my_commands.txt
+My commands:
+    1 echo Hello World!
+    2 ls
+    ...
+```
+
+Multiple pipes and redirection can be combined on one line:
+```
+$ echo My last 6 commands in reverse order: > my_commands.txt
+$ history | tail -n 6 | tac >> my_commands.txt
+$ cat my_commands.txt
+My last 6 commands in reverse order:
+  287  history | tail -n 6 >> my_commands.txt
+  286  echo My last 6 commands: > my_commands.txt
+  285  yes Linux is great
+  284  head my_commands.txt 
+  283  history >> my_commands.txt 
+  282  echo My commands: > my_commands.txt
+```
+
+In this section we have learned the following shell features:
+
+|Command |Description|
+|-- |-- |
+|echo _any text you like_ |print back the given text (without redirection it will just appear in the terminal)|
+|_command1_ \| _command2_ |use output of _command1_ as input for _command2_|
+| _command_ > _file_ |redirect output of _command_ to _file_|
+|_command_ >> _file_ |append output of _command_ to end of _file_|
+|tac _file_ |print the lines of _file_ in reverse (backwards cat - not a commonly used command but sometimes handy)|
