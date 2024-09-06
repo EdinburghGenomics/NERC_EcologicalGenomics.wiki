@@ -1117,3 +1117,27 @@ cd is a shell builtin
 ```
 
 A final thing to note is that the Conda system installed everything within the home directory, and thus did not require administrator level access. On these VMs you are the only user, but many Linux systems are shared and the ability to install your own software without affecting other users or needing the administrator password can be very useful.
+
+## 13. Useful Resources
+
+**Directory of Linux commands** (http://archive.oreilly.com/linux/cmd/):
+
+A directory of 687 Linux commands (taken from Linux in a Nutshell, 5th Edition), with for each command a description and list of available options.
+
+**LinuxQuestions** (http://www.linuxquestions.org):
+
+A community-driven, self-help web site for Linux users. The most popular section of the site are the forums, where Linux users can share their knowledge and experience. Newcomers to the Linux world (often called newbies) can ask questions and Linux experts can offer advice.
+
+**Stack Overflow** (http://stackoverflow.com):
+
+A question-and-answer website on the topic of computer programming.
+
+**Biostars** (http://www.biostars.org):
+
+A question-and-answer website with a focus on bioinformatics, computational genomics and biological data analysis.
+
+_Before posting a question on one of the above websites, you should always first try to find the answer yourself by (1) doing a Google search and (2) searching the website for previously asked questions!_
+
+Also, even in this internet age, it’s worth getting a good book.
+
+# ADD BOOK IMAGES
