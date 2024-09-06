@@ -592,3 +592,119 @@ Get into the habit of using the safe rmdir when you think the directory is empty
 That extra space in the command means the entire ~/myproject directory is going to silently vanish, followed by an error message saying that /temp_files cannot be found.
 The danger is especially high if you are in a root shell (an administrative shell where file permissions, as described below, are not enforced). People have destroyed their whole systems with a single mistyped rm -r command. After this, recovery from backup is the only option.
 ***
+
+## 6. Shell "glob" patterns and wildcards
+
+Sometimes, you want to operate on multiple files at once. The Bash shell supports wildcard characters “*” and “?” to enable this.
+```
+$ cd Linux
+$ ls *.txt
+drosophila_species.txt  drosophila_species_cleaned.txt
+```
+
+The * can represent any number of any characters. There are two files in the directory that end with .txt and so the shell expands the pattern for us and passes both the filenames as arguments to the **ls** command. It’s important to note that this is a feature of the shell itself, not the **ls** program. A single * expands to all the filenames and subdirectory names in the current directory.
+```
+$ ls *
+training@vm-01:Linux$ ls *
+Mus_musculus_snps_19_1_20000000.vcf  mouse_exons.bed
+drosophila_species.txt               toy.sam
+drosophila_species_cleaned.txt
+
+Downloads:
+Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz  SRR026762.fastq.gz
+Mus_musculus.GRCm38.dna.chromosome.Y.fa.gz
+
+sequence_alignment:
+6991_1.fastq.gz
+6991_2.fastq.gz
+Escherichia_coli_bw25113.ASM75055v1.dna.toplevel.fa.gz
+```
+
+Here, the * expands to the names of the 5 files plus the 2 directories. The **ls** command prints back the filenames, and lists the contents of the directories (but would not list any subdirectories inside them).
+
+The ? character is like * but matches only a single character. If you still have the temp1 and temp2 directories from the previous chapter you could say:
+```
+$ ls temp?
+…or… 
+$ rmdir temp?
+```
+
+***
+These multi-file matching patterns are called “glob” patterns, which is simply short for “global” because they are used to apply a single operation globally over many files.
+
+A number of tools and programming languages aside from the shell support this type of pattern.
+***
+
+### 6.1 Exercises on file management
+
+(1) Go to the directory _~/Linux_. In this directory, create a directory named _directory1_.
+
+Within _directory1_, create two subdirectories, named _subdirectory1_ and _subdirectory2_.
+
+In _subirectory1_, create two empty files, named _file1_ and _file2_. 
+
+Use the **tree** command to visualise what you have created. We've not used this command yet, but it’s basically a version of **ls** that lists directories and their contents at once. You could use the relevant manpage to discover how it works, or just run it and see. You should see something a little like this:
+```
+/home/training/Linux/
+...
+ directory1/
+  subdirectory1/
+   file1
+   file2
+  subdirectory2/
+```
+
+(2) Copy _file1_ and _file2_ from _subdirectory1_ to _subdirectory2_. (**hint** - if you want to copy both files in one go, you can use the * or ? wildcard). Check whether both files have been copied.
+
+(3) Stay in the directory _~/Linux_. Remove _subdirectory1_ and the files it contains with a single command. Check whether the directory has been deleted.
+
+
+### 6.2 Answers to exercises
+
+1
+
+This is one way to do it...
+```
+$ cd ~/Linux
+$ mkdir directory1
+$ cd directory1
+$ mkdir subdirectory1
+$ mkdir subdirectory2
+$ cd subdirectory1
+$ touch file1
+$ touch file2
+
+$ cd ~/Linux
+$ tree directory1
+...
+```
+It is possible to make all the directories and files in just two commands, using a shell feature we've not seen yet; nobody would expect you to come up with the following. But to show it's possible:
+```
+$ mkdir -p directory1/subdirectory{1,2}
+$ touch directory1/subdirectory1/file{1,2}
+```
+
+2
+
+Again, this is just one possible way...
+```
+$ cd ~/Linux/directory1/subdirectory1
+$ cp file1 ../subdirectory2
+$ cp file2 ../subdirectory2
+```
+Or with the ? wildcard
+```
+$ cp file? ../subdirectory2
+$ ls ../subdirectory2
+file1 file2
+```
+
+3
+```
+$ rm -r directory1/subdirectory1
+```
+or (two commands, but safer!):
+```
+$ rm directory1/subdirectory1/*
+$ rmdir directory1/subdirectory1  
+```
