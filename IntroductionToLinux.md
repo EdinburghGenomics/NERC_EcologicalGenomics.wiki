@@ -250,3 +250,188 @@ And the following concepts:
 |The root directory - "/" |The top of the unified file system hierarchy|
 |Absolute path - e.g. "/home/training" |The location of a file, fully specified by starting at the root directory|
 |Relative path - e.g. "Linux/toy.sam" |A file location not beginning with "/" is interpreted relative to the current working directory|
+
+## 4. Navigating the file system
+
+With the **cd** (change directory) command you can go to another working directory:
+
+```
+$ cd Linux
+$ pwd
+
+/home/training/Linux
+```
+
+Note that the shell command prompt now has changed, 
+from _training@vm-01:~$_  to   _training@vm-01]:Linux$_
+
+***
+**Tab completion**
+
+You can save yourself a lot of typing by using **tab completion**. Tab completion means that partially typed file names are automatically filled in by pressing the [_Tab_] key. In the example above, if you type only _cd L_ and then press the [_Tab_] key, your command will automatically be completed to _cd Linux/_ because _Linux_ is the only subdirectory starting with the letter _L_. If nothing happens after pressing the [_Tab_] key, it may mean that there are several options to complete your command. For example, if you type _cd D_ and then press the [_Tab_] key, nothing will happen, because there are several subdirectories that start with the letter _D_. Pressing the [_Tab_] key again will show all these options: _Desktop/ Documents/ Downloads/_. For successful tab completion, in this case, you have to type some more letters.
+
+```
+➔	Practise some tab completions, and try to use it from now on, as it will save you a lot of time and also will prevent you from making typos!
+```
+***
+
+Use **cd ..** to go to the directory above your current directory (i.e. its **parent directory**). In this case, this puts us back in the home directory:
+```
+$ cd ..
+$ pwd
+/home/training
+```
+
+And if you repeat the cd ..  command twice more this takes us right up to the file system root:
+```
+$ cd ..
+$ cd ..
+$ pwd
+/
+```
+
+To go straight back to your home directory, use _cd_ without any argument
+```
+$ cd
+$ pwd
+/home/training
+```
+
+You may have noticed that the prompt uses a **~** character to indicate you are in your home directory. This is a standard shell shorthand, so **cd ~** is an equivalent command that takes you directly home.
+
+In the previous chapter we mentioned **absolute and relative paths**. Remember an **absolute path** specifies a location from the root of the filesystem, starts with a **/**, and will always be valid - while a **relative path** specifies a location starting from the current location, does not start with a **/**, and will no longer be valid if you change directory.
+
+The simplest and most common form of relative path is just the name of a single file or subdirectory in the current directory, but you can also chain multiple directory names and the “..”  path element.
+
+To demonstrate, first go the _Linux_ directory within your home directory: 
+```
+$ cd Linux
+```
+
+To go from here to _/home/training/Downloads_ in a single step, we can construct a path that goes back up to the parent directory in order to find the _Downloads_ directory.
+```
+$ cd ../Downloads
+```
+
+This will work from the Linux directory, or any directory which is in /home/training, but if we started from somewhere else we’d need to construct a different route, or type the full absolute path, or use the “~” shorthand.
+```
+$ cd ~/Downloads
+```
+
+Which is equivalent to:
+```
+$ cd /home/training/Downloads
+```
+
+One common gotcha is this:
+```
+$ cd ~/Linux
+$ ls
+...list of files, as expected...
+$ ls Linux
+ls: cannot access 'Linux': No such file or directory
+$ cd Linux
+bash: cd: Linux: No such file or directory 
+```
+
+If you are already working inside a directory, then referring to that directory by name doesn’t work, as shown above. This is because the rules of relative paths say that they are relative to the working directory, and here the Linux directory is not **within** the working directory it **is** the working directory. The final two commands above refer to a directory named Linux within the directory named Linux, which we could create, but right now there is no such directory.
+
+Finally, the single dot . is a shorthand for the working (current) directory, just as .. means the parent directory. This seems pretty redundant now but we’ll find a use for it later.
+```
+$ cd ././.
+# Running this changes nothing!
+```
+
+***
+**Linux does not need to be in any given directory to access a file**
+
+A common misconception for beginners is that Linux can only “see” a file if you cd to the directory where the file is stored, but really the ability to change working directory is only to avoid you having to type out long absolute paths. You can get Linux to generate an absolute path to any file with the **realpath** command:
+```
+$ cd ~/Linux
+$ realpath toy.sam
+/home/training/Linux/toy.sam
+```
+***
+
+In this section we have learned the following commands and symbols:
+
+|Command |Description|
+|-- |-- |
+|cd _dir_ |change directory to subdirectory _dir_|
+|cd .. |change directory to parent directory|
+|cd |change directory to home directory|
+|~ |shorthand for home directory|
+|. |shorthand for the working (current) directory|
+
+### 4.1 Exercises on file system navigation
+
+(1) Open a new shell window, which will put you in your home directory.
+
+(a) List the contents of the  _sequence_alignment_ subdirectory within the _Linux_ directory. Do you need to use cd to do this?
+(b) What about changing to the _Linux_ directory and then listing the contents of your home directory without changing back?
+
+(2) Using _--help_, learn how the _-a_ option affects the _ls_ command.
+
+(3) Using the _man_ command, find the option to sort the list of files by modification time when using _ls_ command (Hint: search the _ls_ man page for the word “modification”).
+
+(4) Look at the diagram showing the directory structure in section 3. Write out the **absolute** paths to the following directories: _home_ (i.e. the directory with the name “home”), _dev_, _training_, and _Linux_.
+
+(5) Similar to above, starting from your home directory (_/home/training_), write out the **relative paths** to the following directories: home (i.e. the directory with the name “home”), _dev_, _training_, and _Linux_.
+
+### 4.2 Answers to exercises
+
+1a
+```
+$ cd Linux
+$ cd sequence_alignment
+$ ls
+```
+or, without changind the directory
+```
+$ ls Linux/sequence_alignment
+```
+
+1b
+```
+$ cd ~/linux
+$ ls ..
+```
+or _ls ~_ or _ls /home/training_
+
+2
+```
+$ ls --help
+...
+-a, --all   do not ignore entries starting with .
+...
+```
+**Tip:** Try running _ls -a_ in your home directory.
+
+Files and directories starting with a . are not shown unless the _-a_ flag is used. They are referred to as hidden files and directories (or dotfiles). Aside from the directory shortcuts . and .. these mostly contain configuration settings and temporary files belonging to applications you run.
+
+3
+```
+$ man ls
+...
+-t   sort by modification time, newest first
+...
+```
+Remember - to quit the manpage, use the [_Q_] key.
+
+**Tip:** try running _ls -alt_ in your home directory.
+
+4
+```
+home: /home
+dev:  /dev
+training: /home/training
+Linux: /home/training/Linux 
+```
+
+5
+```
+home: ..
+dev:  ../../dev
+training: .
+Linux: Linux
+```
