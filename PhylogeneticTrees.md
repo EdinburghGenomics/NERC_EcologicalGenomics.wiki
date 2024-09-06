@@ -14,7 +14,7 @@ At the bottom of the visualisation you will see an overview of how many sequence
 
 Open the alignment in UGENE: _/home/training/NERC_training/NERC_training/demo_data/multiple_sequence_alignment_
 
-# ADD UGENE IMAGE
+[[https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/ugene.png|alt=ugene]]
 
 You will see a list of sequences annotated with their species name, at the bottom of the screen you will see how many sequences have a base per position. 
 
@@ -83,12 +83,14 @@ where,
 -bb		Do ultrafast bootstrapping x times
 
 IQ-TREE will report the different models it is testing and the results of the test. The screen should look like the image below. 
-# ADD IQTREE IMAGE
+
+[[https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/iqtree.png|alt=iqtree]]
 
 As output, IQ-TREE generates 9 different files.
 
 The FamilyPlusPath.aln.log contains output that has also been printed to our screen, this can be helpful if later on we want to check what happened. In FamilyPlusPath.aln.iqtree we will find the results for the model testing and the most likely tree. At the top of the ModelFinder chapter we find the model which best fits the data we are working with. 
-# ADD MODEL FINDER IMAGE
+
+[[https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/modeltest.png|alt=modeltest]]
 
 Using http://www.iqtree.org/doc/Substitution-Models we can check what the code means and if the assumptions which were made fit with our data. At the end of the file we can see a ASCII representation of our tree, but if we want to take a look and play around with the tree, we can also open FamilyPlusPath.aln.bionj, FamilyPlusPath.aln.contree or FamilyPlusPath.aln.treefile in UGENE or the interactive tree of life (https://itol.embl.de/).  There might be a slight difference between the trees, the file which contains the tree we would be most certain about is the FamilyPlusPath.aln.contree. This file contains the consensus tree, which has been bootstrapped and tested. 
 The last file which might be of interest is the FamilyPlusPath.aln.mldist file, this contains the distances between sequences and can be used if we would want to go for a different method of tree building.
