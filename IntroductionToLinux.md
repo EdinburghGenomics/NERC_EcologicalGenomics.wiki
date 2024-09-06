@@ -999,3 +999,39 @@ $ echo 4000 / 4 | bc
 It’s possible to count the number of lines in the file and divide the result by 4 in a single command line, but we do not yet know enough shell syntax to make this work, so you’ll need to just copy and paste the number into the new command line.
 ***
 
+## 11. Searching files with grep
+
+The **grep** command in Linux is used to scan text files for any pattern you supply. We’ll be using it later in the course. To try it, first take a look at the file **drosophila_species_cleaned.txt**.
+```
+$ cd ~/Linux
+$ less drosophila_species_cleaned.txt
+
+(remember to press ‘q’ to quit the viewer)
+```
+
+This text file contains a list of drosophila species (copied from Wikipedia). The name of the species is listed, as well as the entomologist who named the species, and the year. Which new drosophila species were named in 1980?
+```
+$ grep 1980 drosophila_species_cleaned.txt
+D. altissima - Tsacas, 1980
+D. anisoctena - Tsacas, 1980
+D. bahunde - Tsacas, 1980
+D. bakondjo - Tsacas, 1980
+…
+```
+
+The grep command is searching for the text “1980”, and if this appears one or more times within a line it prints the whole line. If the text is not found then it does not print that line. We can combine the above command with a pipe and **wc** to count the lines and tell us how many species were named in 1980.
+
+```
+$ grep 1980 drosophila_species_cleaned.txt | wc -l
+19
+```
+Or, how many were named by Hardy?
+```
+$ grep Hardy drosophila_species_cleaned.txt | wc -l
+317
+```
+D. Elmo Hardy was a busy man!
+
+***
+**grep** does a lot more than searching for simple fixed strings. It supports a powerful pattern language called **regular expressions** - grep is short for “global regular expression print”. Learning regular expressions is beyond the scope of todays course but they are well worth knowing about and there is more info in the bonus workbook.
+***
