@@ -974,3 +974,28 @@ In this section we have learned the following shell features:
 | _command_ > _file_ |redirect output of _command_ to _file_|
 |_command_ >> _file_ |append output of _command_ to end of _file_|
 |tac _file_ |print the lines of _file_ in reverse (backwards cat - not a commonly used command but sometimes handy)|
+
+### 10.1 Exercise - looking at your own data
+
+It’s now time to find your own sequence data file. Look under /mnt/s3fs/NERC_training/
+```
+$ cd /mnt/s3fs/NERC_training/
+$ ls
+```
+
+You’ll see demo_data and reference directories, as well as a **dated directory** for this specific course. Change into this dated directory, and then into the raw_data directory within it. Look for the subdirectory with your own sample number. Within this you’ll see your raw sequences in a single .fastq.gz file. You may also see an .md5 file; you can ignore this.
+
+Answer the following without using the **gunzip** command. You will need to use **zcat** with a pipe to another command.
+1.	How many lines (and therefore sequence records) are in this FASTQ file?
+
+2.	What are the last 6 bases of the 100th sequence?
+
+***
+If you want to do simple arithmetic right in the shell you can use the bc command like so:
+```
+$ echo 4000 / 4 | bc
+1000
+```
+It’s possible to count the number of lines in the file and divide the result by 4 in a single command line, but we do not yet know enough shell syntax to make this work, so you’ll need to just copy and paste the number into the new command line.
+***
+
