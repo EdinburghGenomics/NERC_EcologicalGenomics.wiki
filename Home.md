@@ -5,7 +5,7 @@ The documentation contains the bioinformatics part of the training and the files
 
 The training consists of the following chapters:
 1. [Introduction to Linux](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/IntroductionToLinux)
-1. Quality control and data preprocessing
+1. [Quality control and data preprocessing](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/QualityControlAndDataPreprocessing)
 1. [De Novo nuclear genome assembly](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/DeNovoNuclearGenomeAssembly)
 1. [Plastid assembly](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/PlastidAssembly)
 1. [Sequence annotation](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/SequenceAnnotation)
