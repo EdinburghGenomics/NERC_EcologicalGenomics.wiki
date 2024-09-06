@@ -708,3 +708,79 @@ or (two commands, but safer!):
 $ rm directory1/subdirectory1/*
 $ rmdir directory1/subdirectory1  
 ```
+
+## 7. Viewing text files
+
+So far we've moved empty files around and completely ignored the file contents. Let’s finally take a look at some sequence data, and introduce some core Linux commands to access text files.
+```
+$ cd /mnt/s3fs/NERC_training/demo_data/misc/
+$ ls
+small.fastq
+$ head small.fastq
+@HWUSI-EAS721_0001:8:1:1021:5705#0/1
+GATATTCAGCCATACCATGCTNATCCTCGGGATCGCNGTGATCCT
++
+CCCCCCCCCCCCCCCCCCCAA#AAAAAAACCCCC>?#?>?<?;<C
+@HWUSI-EAS721_0001:8:1:1021:10177#0/1
+TGGTCACCGGTTGCAGAGTAANGCTCATCTCTTCTTNACCAGGGA
++
+CCCCCCCCCCCCCACCCCA??#=AAAAAACCCCC??#A?;:9;;C
+@HWUSI-EAS721_0001:8:1:1022:12400#0/1
+CCACCGGTCCAGACAAAATCANCCACTTCCAGATCGCACTGCTGC
+```
+
+The FASTQ format is a standard way of storing raw sequencer reads. Each read is represented by four lines of text:
+
+1.	a header line, beginning with @
+2.	the sequence itself
+3.	a ‘+’ spacer line
+4.	a string of gibberish-looking characters encoding the quality of each basecall
+
+Since the FASTQ format is a type of text file and not a binary format we can display and filter it using standard Linux tools, even though none of these tools were written specifically with FASTQ files in mind. The **head** command above prints the first few lines of the file to the terminal. By default, 10 lines are printed so we are seeing the first two sequence records and half of the third.
+
+This is very useful to peek at a large file. If you want to see the whole file you can use the **cat** (concatenate) command, but if the file is large it will just whizz up the screen too fast to read.
+```
+$ cat small.fastq
+...lots of output...
+```
+
+The **less** command (the name is another pun - an improved version of the older **more** command) allows you to look at the file content one screen at a time:
+```
+$ less mouse_exons.bed
+```
+You have used the **less** command already, indirectly, because it is the text viewer used to read **man** pages. You can scroll around with the [_Down arrow_] and [_Up arrow_] keys, get help by pressing [_H_], and quit by pressing [_Q_]. 
+
+Much like **head**, the **tail** command just returns the last 10 lines of the file, or you can specify the number of lines using the **-n** option:
+```
+$ tail -n 4 small.fastq 
+@HWUSI-EAS721_0001:8:1:1042:16579#0/1
+TTCAGTACATTGTTGACGAGATTGTGGCTGCAGGGATCAAAGAAA
++
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC>?CCCBCCCCCC?CB
+```
+
+The **wc** (word count) command returns the number of lines, words and bytes in a file:
+```
+$ wc small.fastq
+100   100 3292 small.fastq
+```
+
+If you're only interested in the number of lines, add the _-l_ option:
+```
+$ wc -l small.fastq
+100 small.fastq
+```
+
+As we know there are 4 lines of text per sequence, this file must therefore contain 25 sequences.
+
+In this section we have learned the following commands:
+|Command |Description|
+|-- |-- |
+|cat _file_ |output content of _file_|
+|less _file_ |output content of _file_ one screen at a time|
+|head _file_ |output first 10 lines of _file_|
+|head -n _num file_ |output first _num_ lines of _file_|
+|tail _file_ |output last 10 lines of _file_|
+|tail -n _num file_ |output last _num_ lines of _file_|
+|wc _file_ |print number of lines, words, and bytes in _file_|
+|wc -l _file_ |print number of lines in _file_|
