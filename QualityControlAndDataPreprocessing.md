@@ -75,7 +75,6 @@ The first thing you’ll see is a table containing some useful statistics about 
 3.	What’s the read length N50?
 4.	Overall, how good is your data? 
 
-Add the answer to these questions to this spreadsheet: https://tinyurl.com/4hsufvn7
 
 ## 4. Filter reads with Chopper
 
@@ -105,4 +104,3 @@ $ google-chrome NanoComp-report.html &
 2.	How big is the loss in the yield? 
 3.	What is our average quality now?
 
-Add the answer to these questions to this spreadsheet: https://tinyurl.com/4hsufvn7
