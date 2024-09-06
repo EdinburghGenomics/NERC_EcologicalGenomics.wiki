@@ -66,7 +66,8 @@ As you can see, NanoPlot has created a few images and a stats file in text forma
 $ google-chrome NanoPlot-report.html &
 ```
 The first thing you’ll see is a table containing some useful statistics about your data:
-# ADD SUMMARY STATS IMAGE
+
+[[https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/nanoplot.png|alt=nanoplot]]
 
 **Questions:**
 
