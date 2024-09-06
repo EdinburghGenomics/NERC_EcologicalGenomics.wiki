@@ -190,8 +190,7 @@ Files on the Linux system are grouped into **directories** (also known as folder
 
 Below is a small part of the directory structure on our system.
 
-
-# ADD FILE SYSTEM IMAGE
+[[https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/file_system.png|alt=directory]]
 
 To identify any file or directory we can give an **absolute path** to that file by starting from the root and working down. These paths are written as a list of directory names separated by forward-slash characters.
 
@@ -1140,4 +1139,5 @@ _Before posting a question on one of the above websites, you should always first
 
 Also, even in this internet age, it’s worth getting a good book.
 
-# ADD BOOK IMAGES
+[[https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/book1.png|alt=book1]]
+[[https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/book2.jpg|alt=book2]]
