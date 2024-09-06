@@ -37,7 +37,7 @@ We can make this multiple sequence alignment into a tree using UGENE. Right clic
 
 **Does your sequence cluster close to the species we found using BOLD?**
 
-**Have you changed your mind on the species you are working on? Add your prediction to this spreadsheet: https://tinyurl.com/4hsufvn7**
+**Have you changed your mind on the species you are working on?**
 
 ## 2. Kmer based approach
 
@@ -65,7 +65,7 @@ We can open this tree using UGENE or the interactive tree of life (https://itol.
 
 **Is this in line with what you found using BOLD?**
 
-**Have you changed your mind on the species you are working on? Add your prediction to this spreadsheet: https://tinyurl.com/4hsufvn7**
+**Have you changed your mind on the species you are working on?**
 
 ## 3. IQ-TREE
 
@@ -97,7 +97,7 @@ The last file which might be of interest is the FamilyPlusPath.aln.mldist file, 
 
 **Has using IQ-TREE changed your thoughts on the species you are working on?**
 
-**After all these different steps, what is your final prediction on the species you are working on, add your prediction to this spreadsheet: https://tinyurl.com/4hsufvn7**
+**After all these different steps, what is your final prediction on the species you are working on?**
 
 ## Extra assignment
 
