@@ -9,7 +9,7 @@ The training consists of the following chapters:
 1. [De Novo nuclear genome assembly](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/DeNovoNuclearGenomeAssembly)
 1. [Plastid assembly](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/PlastidAssembly)
 1. [Sequence annotation](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/SequenceAnnotation)
-1. Phylogenetic trees
+1. [Phylogenetic trees](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/PhylogeneticTrees)
 
 The training was delivered using Amazon c4.8xlarge (36 CPUs and 60 GiB RAM) VMs. The following tools were installed on the VMs before the start of the training:
 * NanoPack
