@@ -1,8 +1,8 @@
 # Sequence Annotation
 
 ## 1. Software
-* PGA
-* Ugene
+* PGA: https://github.com/quxiaojian/PGA
+* Ugene: https://ugene.net/
 
 ## 2. PGA
 We have an assembled plastid sequence, the next step for us to do is to annotate the sequence. This can be done in different ways, in our case we will use Plastid Genome Annotator (PGA). PGA is a tool specifically made for plastid annotation, however many different annotation tools are available. 
