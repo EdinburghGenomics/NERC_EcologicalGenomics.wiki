@@ -7,34 +7,31 @@ During this section you will learn to:
 
 ## 1. Software
 
-You will be using the software we installed earlier from NanoPack; NanoComp, chopper, NanoPlot for this task. It is a set of Python scripts for visualising and processing long-read sequencing data (both PacBio and ONT). NanoPack and individual scripts are available through the public software repositories using pip and bioconda through conda (https://github.com/wdecoster/nanopack). 
-
-NanoPack can use multiple formats of raw data e.g. Fast5, FASTQ, ONT sequencing summary files, BAM (both mapped and unmapped), etc. But in these sections, we will focus on the base-called data in FASTQ format sequenced on the ONT platform.
+* NanoPack: https://github.com/wdecoster/nanopack
 
 ## 2. Data
 
 First we will have to find our data on the system. This has been saved for you in our shared drive here: 
 
-/mnt/s3fs/NERC_training/june_2023/prom_data/raw_data/
+NERC_EcologicalGenomics/june_2023/prom_data/raw_data/
 
 Take a look: 
 ```
-$ ls /mnt/s3fs/NERC_training/june_2023/prom_data/raw_data/
+$ ls NERC_EcologicalGenomics/june_2023/prom_data/raw_data/
 ```
 
 You should see a collection of files, including one that has been labelled with your sample number, this is your raw data from the sequencer that has been uploaded this week:
 
 <YOUR_FASTQ_FILE>.fastq.gz
 
-Let’s move to the directory “QC” and keep tidy any files we produce in this section:
-```
-$ cd ~/NERC_training/QC
-```
-
 We’ll make a ‘soft link’ to your data in your home directory to save copying across a large data file: 
 ```
-$ ln -sr /mnt/s3fs/NERC_training/june_2023/prom_data/raw_data/<YOUR_FASTQ_FILE>.fastq.gz .
+$ ln -sr NERC_EcologicalGenomics/june_2023/prom_data/raw_data/<YOUR_FASTQ_FILE>.fastq.gz NERC_EcologicalGenomics/QC
+
+Let’s move to the directory “QC” and keep tidy any files we produce in this section:
 ```
+$ cd NERC_EcologicalGenomics/QC
+``````
 
 ## 3. Addressing QC with NanoPlot
 
