@@ -2,7 +2,7 @@
 
 We know what we are working with, but how does our sequence compare to others? For this we are going to make a phylogenetic tree, using different methods. We will use a multiple sequence alignment and a k-mer based approach. We will take a look at IQ-Tree as well.
 ```
-$ cd /home/training/NERC_training/phylogenetics
+$ cd NERC_training/phylogenetics
 ```
 
 ## 1. Multiple Sequence Alignment
@@ -12,7 +12,7 @@ We will start with the multiple sequence alignment. We have taken sequences from
 To visualise the multi sequence we can open the file using UGENE. 
 At the bottom of the visualisation you will see an overview of how many sequences have a nucleotide per position. This means we can see highly conserved regions and regions which are more specific to a group or family. 
 
-Open the alignment in UGENE: _/home/training/NERC_training/NERC_training/demo_data/multiple_sequence_alignment_
+Open the alignment in UGENE: _NERC_training/demo_data/multiple_sequence_alignment_
 
 [[https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/ugene.png|alt=ugene]]
 
@@ -43,7 +43,7 @@ We can make this multiple sequence alignment into a tree using UGENE. Right clic
 
 If your sequence might not have had the same orientation as the reference file, your tree might have not looked completely right. Multiple sequence alignments assume that your sequences are in the same order and have the same structure. This could cause issues, however there is a solution for that. We can use a kmer based approach. 
 ```
-$ cp -R /mnt/s3fs/NERC_training/reference/phylogenetics/kmer_references/ ./kmer_references_sequences
+$ cp -R NERC_training/reference/phylogenetics/kmer_references/ ./kmer_references_sequences
 $ ls kmer_references_sequences
 ```
 
