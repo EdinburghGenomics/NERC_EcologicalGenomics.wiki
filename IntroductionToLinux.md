@@ -660,9 +660,7 @@ Use the **tree** command to visualise what you have created. We've not used this
 
 ### 6.2 Answers to exercises
 
-1
-
-This is one way to do it...
+(1) This is one way to do it...
 ```
 $ cd ~/Linux
 $ mkdir directory1
@@ -683,9 +681,7 @@ $ mkdir -p directory1/subdirectory{1,2}
 $ touch directory1/subdirectory1/file{1,2}
 ```
 
-2
-
-Again, this is just one possible way...
+(2) Again, this is just one possible way...
 ```
 $ cd ~/Linux/directory1/subdirectory1
 $ cp file1 ../subdirectory2
@@ -698,7 +694,7 @@ $ ls ../subdirectory2
 file1 file2
 ```
 
-3
+(3)
 ```
 $ rm -r directory1/subdirectory1
 ```
@@ -976,7 +972,7 @@ In this section we have learned the following shell features:
 
 ### 10.1 Exercise - looking at your own data
 
-It’s now time to find your own sequence data file. Look under /mnt/s3fs/NERC_training/
+It’s now time to find your own sequence data file. Look under NERC_EcologicalGenomics
 ```
 $ cd NERC_EcologicalGenomics
 $ ls
