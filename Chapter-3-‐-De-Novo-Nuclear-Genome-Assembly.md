@@ -1,5 +1,3 @@
-# _De novo_ nuclear genome assembly
-
 During this session you will learn to:
 * Generate a de novo genome assembly using Redbean (wtdbg2)
 * Assess the quality of assembly
