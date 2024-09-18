@@ -25,46 +25,47 @@ $ ln -s NERC_training/QC/<YOUR_FASTQ_FILE>
 
 ## 3. Generate _de novo_ genome assembly
 
-Redbean is one of the most widely used tools for assembling genomes de novo from long noisy reads produced by PacBio or Oxford Nanopore Technologies (ONT). It assembles raw reads without error correction and then builds the consensus from intermediate assembly output. It is one of the fastest assemblers available and is designed for a wide range of datasets from small bacteria to large mammals.  
+Redbean is one of the widely used tools for assembling genomes de novo from long noisy reads produced by PacBio or Oxford Nanopore Technologies (ONT). It assembles raw reads without error correction and then builds the consensus from intermediate assembly output. It is one of the fastest assemblers available and is designed for a wide range of datasets from small bacteria to large mammals.  
 wtdbg2 has two key components: an assembler wtdbg2 and a consenser wtpoa-cns. 
 
 ### 3.1 wtdbg2
 
 wtdbg2 assembles raw reads and generates the contig layout and edge sequences in a file "prefix.ctg.lay.gz". In order to run this command, you need to use the trimmed fastq file you generated yesterday. Furthermore, one of the mandatory parameters the program requires is estimated genome size. You can select this from the table below based on the barcode number you used during the course. These genome size estimates are for the species we are analysing here (but not the same individuals) based on flow cytometry, a non-sequenced based method. These data were downloaded from the Kew Plant DNA C-value database (https://cvalues.science.kew.org/)   Note that these are haploid values,  which is the standard way to report genome sizes. 
 
-|Barcode number | Expected Genome size|
-|-- | --|
-|1 | 1.45 GB|
-|2 | 1.45 GB|
-|3 | 1.1 GB|
-|4 | 1.1 GB|
-|5 | 600 MB|
-|6 | 1.4 GB|
-|7 | 300 MB|
-|8 | 1.5 GB|
-|9 | 1.5 GB|
-|10 | 1.5 GB|
-|11 | 1.5 GB|
-|12 | 900 MB|
-|13 | 600 MB|
-|14 | 1.5 GB|
+|Barcode number | Expected Genome Size - Reference | Expected Genome Size - April | Expected Genome size - June|
+|-- | --|--|--|
+|1 | 1.45 GB | 900 MB | 1.45 GB|
+|2 | 1.1 GB | 1.5 GB | 1.45 GB|
+|3 | 300 MB | 1.5 GB | 1.1 GB|
+|4 | | 600 MB | 1.1 GB|
+|5 | | 1.5 GB | 600 MB|
+|6 | 600 MB | 1.4 GB | 1.4 GB|
+|7 | 1.4 GB | 1.5 GB | 300 MB|
+|8 | 1.5 GB | 600 MB | 1.5 GB|
+|9 | | 300 MB | 1.5 GB|
+|10 | | 1.45 GB | 1.5 GB|
+|11 | 900 MB | 1.5 GB | 1.5 GB|
+|12 | | 1.1 GB | 900 MB|
+|13 | 1.5 GB | | 600 MB|
+|14 | 600 MB | | 1.5 GB|
 
 Run wtdbg2: 
 ```
 $ wtdbg2 -i <YOUR_FASTQ_FILE> -o wtdbg2 -t 36 -x ont -g <estimated_genome_size>
 ```
 where,\
--i Long reads sequences file (can be multiple)\
--o Prefix of output files\
--t Number of threads\
--x ONT preset (sets other params like k-mer sizes,etc. accordingly)\
--g Estimated genome size (We need to select this value from the table shown above. This should correspond to your barcode ID and can be specified as: 1.4g, 800m, etc.)
+-i    Long reads sequences file (can be multiple)\
+-o    Prefix of output files\
+-t    Number of threads\
+-x    ONT preset (sets other params like k-mer sizes,etc. accordingly)\
+-g    Estimated genome size (We need to select this value from the table shown above. This should correspond to your\
+      barcode ID and can be specified as: 1.4g, 800m, etc.)
 
 The output of wtdbg2 will show a k-mer distribution. Take a look. 
 
 This plot shows that most Kmers are composed of singletons 77M/167M showing the genome is extremely repetitive and contains erroneous reads.  Also, the average kmer depth is extremely low (8) which shows the genome coverage is sparse. For an ideal assembly most k-mers are usually within 2~1000 and average k-mer depth is between 20 - 100.  
 
-**How does this distribution look for you?**
+➔	**How does this distribution look for you?**
 
 ### 3.2 wtpoa-cns 
 
@@ -133,7 +134,7 @@ $ cd quast
 $ google-chrome report.html &
 ```
 
-**Is there any difference in the stats between these assemblies (E.g. higher N50 and less number of contigs)?**
+➔	**Is there any difference in the stats between these assemblies (E.g. higher N50 and less number of contigs)?**
 
 
 
