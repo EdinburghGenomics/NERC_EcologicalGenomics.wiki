@@ -25,9 +25,7 @@ The command-line interface in Linux is provided by a program called the **shell*
 
 The **shell** runs in a text window, where the user types **commands** and views outputs. This text window is called a **terminal emulator**, or simply a **terminal**. Bash can also read commands from a text file, called a **shell script**, in which case it doesn't necessarily need a terminal. (And you can also run other commands than a shell, like a text editor, in the terminal.)
 
-```
-➔	Open a terminal window now, by clicking the Terminal icon on your Linux desktop
-```
+➔	**Open a terminal window now, by clicking the Terminal icon on your Linux desktop**
 
 You can move and resize the terminal window using the mouse, or maximise it using the maximise icon, and increase and decrease the text size by selecting ‘View > Zoom In’ and ‘View > Zoom Out’ from the menu bar. You can open as many terminal windows as you like.
 
@@ -62,10 +60,8 @@ Fri 19 Jun 14:35:20 UTC 2020
 
 **Note:** 	You must put a space between the command name (“date”) and the option (“-u”), but you must **not** put a space between the hyphen and the letter “u”. Also, you must use all lower case.
 
-```
-➔	In your terminal, run the two “date” commands as shown.
-➔	Break the rules in the note above - what happens?
-```
+➔	**In your terminal, run the two “date” commands as shown.**<br />
+➔	**Break the rules in the note above - what happens?**
 
 The ls (list) command lists the contents of the current directory:
 ```
@@ -89,12 +85,10 @@ The shell remembers the commands you have run, and previous command lines can be
 
 You can move the cursor using the [_Right arrow_] and [_Left arrow_] keys. To jump directly to the beginning or end of a command, use the [_Home_] and [_End_] keys, respectively. Note that after editing the command you don't have to move the cursor back to the end before you press [_Enter_].
 
-```
-➔	Run the ls command line above
-➔	Compare the result with what you see in the graphical file explorer
-➔	Use the up arrow to recall the command, and combine the two options, so instead of “-l -h” you have “-lh”. Do you see the same output?
-➔	Type the command: history. What do you see?
-```
+➔	**Run the ls command line above**<br />
+➔	**Compare the result with what you see in the graphical file explorer**<br />
+➔	**Use the up arrow to recall the command, and combine the two options, so instead of “-l -h” you have “-lh”. Do you see the same output?**<br />
+➔	**Type the command: history. What do you see?**
 
 ***
 **The Mouse**
@@ -169,8 +163,7 @@ In this section we have learned the following commands:
 
 ## 3. Files and directories
 
-➔	Before continuing, we need to ensure some sample files are in place. 
-
+Before continuing, we need to ensure some sample files are in place. 
 ➔	Run the following command:
 
 ```
@@ -194,7 +187,7 @@ Below is a small part of the directory structure on our system.
 
 To identify any file or directory we can give an **absolute path** to that file by starting from the root and working down. These paths are written as a list of directory names separated by forward-slash characters.
 
-In the command above, for example, _NERC_EcologicalGenomics/tar/linux_course.tar.xz_ refers to a file named **linux_course.tar.xz** within a **tar** subdirectory within a **_NERC_EcologicalGenomics** subdirectory within the current working directory. In Linux, all files are accessed within the same hierarchical structure, no matter what physical disk they are stored on.)
+In the command above, for example, _NERC_EcologicalGenomics/tar/linux_course.tar.xz_ refers to a file named **linux_course.tar.xz** within a **tar** subdirectory within a **NERC_EcologicalGenomics** subdirectory within the current working directory. In Linux, all files are accessed within the same hierarchical structure, no matter what physical disk they are stored on.)
 
 To avoid having to type out the full path to every file you work with, the shell maintains a current **working directory** and any commands, like ls, will run in that context.
 
@@ -229,7 +222,7 @@ The filename _myfile_ is not the same as _Myfile_, _MyFile_, or _myFile_. Simila
 In contrast to graphical environments, the command-line interface can become cumbersome when your file names contain spaces or special characters. For example, the shell will split the filename my file.txt to be two arguments, i.e. "my" and "file.txt". To use this filename, you will need to enclose the entire filename in quotation marks or escape the space with a backslash, so that the shell understands that the space is part of the name:
 
 ```
-"my file" or my\file
+"my file" or my\ file
 ```
 
 So, it’s best to try to avoid spaces and unusual characters altogether, even though Linux will not prevent you from putting them into file names.
@@ -269,9 +262,9 @@ from _training@vm-01:~$_  to   _training@vm-01]:Linux$_
 
 You can save yourself a lot of typing by using **tab completion**. Tab completion means that partially typed file names are automatically filled in by pressing the [_Tab_] key. In the example above, if you type only _cd L_ and then press the [_Tab_] key, your command will automatically be completed to _cd Linux/_ because _Linux_ is the only subdirectory starting with the letter _L_. If nothing happens after pressing the [_Tab_] key, it may mean that there are several options to complete your command. For example, if you type _cd D_ and then press the [_Tab_] key, nothing will happen, because there are several subdirectories that start with the letter _D_. Pressing the [_Tab_] key again will show all these options: _Desktop/ Documents/ Downloads/_. For successful tab completion, in this case, you have to type some more letters.
 
-```
-➔	Practise some tab completions, and try to use it from now on, as it will save you a lot of time and also will prevent you from making typos!
-```
+
+➔	**Practise some tab completions, and try to use it from now on, as it will save you a lot of time and also will prevent you from making typos!**
+
 ***
 
 Use **cd ..** to go to the directory above your current directory (i.e. its **parent directory**). In this case, this puts us back in the home directory:
@@ -364,18 +357,18 @@ In this section we have learned the following commands and symbols:
 
 ### 4.1 Exercises on file system navigation
 
-(1) Open a new shell window, which will put you in your home directory.
+**(1) Open a new shell window, which will put you in your home directory.**
 
-(a) List the contents of the  _sequence_alignment_ subdirectory within the _Linux_ directory. Do you need to use cd to do this?
-(b) What about changing to the _Linux_ directory and then listing the contents of your home directory without changing back?
+➔	**List the contents of the  _sequence_alignment_ subdirectory within the _Linux_ directory. Do you need to use cd to do this?**<br />
+➔	**What about changing to the _Linux_ directory and then listing the contents of your home directory without changing back?**<br />
 
-(2) Using _--help_, learn how the _-a_ option affects the _ls_ command.
+**(2) Using _--help_, learn how the _-a_ option affects the _ls_ command.**
 
-(3) Using the _man_ command, find the option to sort the list of files by modification time when using _ls_ command (Hint: search the _ls_ man page for the word “modification”).
+**(3) Using the _man_ command, find the option to sort the list of files by modification time when using _ls_ command (Hint: search the _ls_ man page for the word “modification”).**
 
-(4) Look at the diagram showing the directory structure in section 3. Write out the **absolute** paths to the following directories: _home_ (i.e. the directory with the name “home”), _dev_, _training_, and _Linux_.
+**(4) Look at the diagram showing the directory structure in section 3. Write out the **absolute** paths to the following directories: _home_ (i.e. the directory with the name “home”), _dev_, _training_, and _Linux_.**
 
-(5) Similar to above, starting from your home directory (_/home/training_), write out the **relative paths** to the following directories: home (i.e. the directory with the name “home”), _dev_, _training_, and _Linux_.
+**(5) Similar to above, starting from your home directory (_/home/training_), write out the **relative paths** to the following directories: home (i.e. the directory with the name “home”), _dev_, _training_, and _Linux_.**
 
 ### 4.2 Answers to exercises
 
@@ -636,10 +629,9 @@ A number of tools and programming languages aside from the shell support this ty
 
 ### 6.1 Exercises on file management
 
-(1) Go to the directory _~/Linux_. In this directory, create a directory named _directory1_.
-
+(1) **Go to the directory _~/Linux_.**
+In this directory, create a directory named _directory1_.
 Within _directory1_, create two subdirectories, named _subdirectory1_ and _subdirectory2_.
-
 In _subirectory1_, create two empty files, named _file1_ and _file2_. 
 
 Use the **tree** command to visualise what you have created. We've not used this command yet, but it’s basically a version of **ls** that lists directories and their contents at once. You could use the relevant manpage to discover how it works, or just run it and see. You should see something a little like this:
@@ -653,9 +645,9 @@ Use the **tree** command to visualise what you have created. We've not used this
   subdirectory2/
 ```
 
-(2) Copy _file1_ and _file2_ from _subdirectory1_ to _subdirectory2_. (**hint** - if you want to copy both files in one go, you can use the * or ? wildcard). Check whether both files have been copied.
+(2) **Copy _file1_ and _file2_ from _subdirectory1_ to _subdirectory2_.** (**hint** - if you want to copy both files in one go, you can use the * or ? wildcard). Check whether both files have been copied.
 
-(3) Stay in the directory _~/Linux_. Remove _subdirectory1_ and the files it contains with a single command. Check whether the directory has been deleted.
+(3) **Stay in the directory _~/Linux_. Remove _subdirectory1_ and the files it contains with a single command.** Check whether the directory has been deleted.
 
 
 ### 6.2 Answers to exercises
