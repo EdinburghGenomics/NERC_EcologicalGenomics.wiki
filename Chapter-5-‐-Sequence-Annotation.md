@@ -1,5 +1,3 @@
-# Sequence Annotation
-
 ## 1. Software
 * PGA: https://github.com/quxiaojian/PGA
 * Ugene: https://ugene.net/
