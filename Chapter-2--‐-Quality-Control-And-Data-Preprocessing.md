@@ -65,26 +65,25 @@ The first thing you’ll see is a table containing some useful statistics about 
 
 [[https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/nanoplot.png|alt=nanoplot]]
 
-**Questions:**
-
-1.	How many reads are in the sample?
-2.	What is the mean quality? 
-3.	What’s the read length N50?
-4.	Overall, how good is your data? 
+➔	**How many reads are in the sample?**<br />
+➔	**What is the mean quality?**<br />
+➔	**What’s the read length N50?**<br />
+➔	**Overall, how good is your data?**<br />
 
 
 ## 4. Filter reads with Chopper
 
-We will filter the reads based on your average read quality generated above, <your_mean_qual>, and on a minimum read length using Chopper. This tool will also remove reads mapping to the lambda phage genome (control DNA used in nanopore sequencing). 
+We will filter the reads based on your average read quality generated above, <your_mean_qual>, and on a minimum read length using chopper. This tool can also remove reads mapping to the lambda phage genome (control DNA used in nanopore sequencing). 
 
-We’re going to have to pipe a couple of commands into each other here because Chopper needs an unzipped version of our raw data file, we then write out to a new ‘_trimmed.fastq.gzip’ file using a redirect ‘>’. This should take 15-20 mins.
+We’re going to have to pipe a couple of commands into each other here because chopper needs an unzipped version of our raw data file, we then write out to a new ‘_trimmed.fastq.gzip’ file using a redirect ‘>’. 
+
 ```
 $ gunzip -c <YOUR_FASTQ_FILE>.fastq.gz | chopper -q <your_mean_qual> -l 500 | gzip > <YOUR_FASTQ_FILE>_trimmed.fastq.gz
 ```
 
 We will use NanoComp to compare the data pre and post filtering. NanoComp can also be used to compare the quality of multiple samples/runs in one go.
 
-Unlike Illumina short reads, you may not see a massive difference in the quality improvement of the data but the aim here is to check if the filtering cutoffs were not too stringent and also if there is enough data left to carry out further analysis. This step should take ~20mins.
+Unlike Illumina short reads, you may not see a massive difference in the quality improvement of the data but the aim here is to check if the filtering cutoffs were not too stringent and also if there is enough data left to carry out further analysis. 
 ```
 $ NanoComp --fastq <YOUR_FASTQ_FILE>.fastq.gz <YOUR_FASTQ_FILE>_trimmed.fastq.gz -t 2 --names reads_raw reads_trimmed -o <YOUR_FILE>_Nanocomp 
 ```
@@ -95,9 +94,7 @@ $ cd <YOUR_FILE>_Nanocomp
 $ google-chrome NanoComp-report.html &
 ```
 
-**Questions:**
-
-1.	Spot the differences! Fill out the same metrics from the previous question and compare results.
-2.	How big is the loss in the yield? 
-3.	What is our average quality now?
+➔	**Spot the differences! Fill out the same metrics from the previous question and compare results.**<br />
+➔	**How big is the loss in the yield? **<br />
+➔	**What is our average quality now?**<br />
 
