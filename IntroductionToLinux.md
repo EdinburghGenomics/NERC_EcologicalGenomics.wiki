@@ -26,12 +26,12 @@ The command-line interface in Linux is provided by a program called the **shell*
 The **shell** runs in a text window, where the user types **commands** and views outputs. This text window is called a **terminal emulator**, or simply a **terminal**. Bash can also read commands from a text file, called a **shell script**, in which case it doesn't necessarily need a terminal. (And you can also run other commands than a shell, like a text editor, in the terminal.)
 
 ```
-➔	Open a terminal window now, by clicking the Terminal Emulator icon on the left on your Linux desktop
+➔	Open a terminal window now, by clicking the Terminal icon on your Linux desktop
 ```
 
 You can move and resize the terminal window using the mouse, or maximise it using the maximise icon, and increase and decrease the text size by selecting ‘View > Zoom In’ and ‘View > Zoom Out’ from the menu bar. You can open as many terminal windows as you like.
 
-What you will see in your terminal window is the **command prompt**, which consists of a user name (in this case, training), the name of the machine this user is working on (eg. vm-01), and the name of the current directory (~), followed by a **$** sign that marks the end of the prompt:
+What you will see in your terminal window is the **command prompt**, which consists in this case of a user name (training), the name of the machine this user is working on (eg. vm-01), and the name of the current directory (~), followed by a **$** sign that marks the end of the prompt:
 
 ```
 training@vm-01:~$
@@ -174,7 +174,7 @@ In this section we have learned the following commands:
 ➔	Run the following command:
 
 ```
-$ tar -xvaf /mnt/s3fs/tar/linux_course.tar.xz
+$ tar -xvaf NERC_EcologicalGenomics/tar/linux_course.tar.xz
 
 Linux/
 Linux/Downloads/
@@ -194,7 +194,7 @@ Below is a small part of the directory structure on our system.
 
 To identify any file or directory we can give an **absolute path** to that file by starting from the root and working down. These paths are written as a list of directory names separated by forward-slash characters.
 
-In the command above, for example, _/mnt/s3fs/tar/linux_course.tar.xz_ refers to a file named **linux_course.tar.xz** within a **tar** subdirectory within a **s3fs** subdirectory within a **mnt** subdirectory which lives in the “**/**” directory. (As it happens, the **s3fs** subdirectory is on a shared network drive. In Linux, all files are accessed within the same hierarchical structure, no matter what physical disk they are stored on.)
+In the command above, for example, _NERC_EcologicalGenomics/tar/linux_course.tar.xz_ refers to a file named **linux_course.tar.xz** within a **tar** subdirectory within a **_NERC_EcologicalGenomics** subdirectory within the current working directory. In Linux, all files are accessed within the same hierarchical structure, no matter what physical disk they are stored on.)
 
 To avoid having to type out the full path to every file you work with, the shell maintains a current **working directory** and any commands, like ls, will run in that context.
 
@@ -712,7 +712,7 @@ $ rmdir directory1/subdirectory1
 
 So far we've moved empty files around and completely ignored the file contents. Let’s finally take a look at some sequence data, and introduce some core Linux commands to access text files.
 ```
-$ cd /mnt/s3fs/NERC_training/demo_data/misc/
+$ cd NERC_EcologicalGenomics/demo_data/misc/
 $ ls
 small.fastq
 $ head small.fastq
@@ -823,10 +823,10 @@ In this section we have learned the following commands:
 
 When typing the commands below, remember to use **tab-completion** to avoid typing the long filenames in full, and note that several command lines are shown wrapped over two lines because they are too long to print on one line, but you need to type them as one line.
 ```
-$ cd /mnt/s3fs/NERC_training/demo_data/raw_data/
+$ cd NERC_EcologicalGenomics/demo_data/misc/demo_data/raw_data/
 $ cd 24130TA0003_03
 $ ls
-20221221_EGS2_24130TApool03_24130TApool03_PAM37551_2f2823fb_bar code03_pass.fastq.gz
+20221221_EGS2_24130TApool03_24130TApool03_PAM37551_2f2823fb_barcode03_pass.fastq.gz
 $ less 20221221_EGS2_24130TApool03_24130TApool03_PAM37551_2f2823 fb_barcode03_pass.fastq.gz
 ```
 
@@ -845,7 +845,7 @@ Ewwww! The **head** command, unlike the **less** command, does not know about gz
 
 First, copy the file to your home directory (remembering that ~ is shorthand for home):
 ```
-$ cp 20221221_EGS2_24130TApool03_24130TApool03_PAM37551_2f2823fb _barcode03_pass.fastq.gz ~
+$ cp 20221221_EGS2_24130TApool03_24130TApool03_PAM37551_2f2823fb_barcode03_pass.fastq.gz ~
 ```
 This takes a little while as it’s a big file. Have a look at the size of the file: 
 ```
@@ -860,7 +860,7 @@ Note that with the option _-h_ (human readable format) file/directory sizes are 
 
 Unzip (de-compress) the file using the gunzip command:
 ``` 
-$ gunzip 20221221_EGS2_24130TApool03_24130TApool03_PAM37551_2f282 3fb_barcode03_pass.fastq.gz
+$ gunzip 20221221_EGS2_24130TApool03_24130TApool03_PAM37551_2f2823fb_barcode03_pass.fastq.gz
 ```
 This should take a minute or so.
 
@@ -872,7 +872,7 @@ This should take a minute or so.
 
 You can zip the file again using the **gzip** command, but note that this will take several minutes:
 ```
-$ gzip 20221221_EGS2_24130TApool03_24130TApool03_PAM37551_2f2823fb _barcode03_pass.fastq
+$ gzip 20221221_EGS2_24130TApool03_24130TApool03_PAM37551_2f2823fb_barcode03_pass.fastq
 ```
 
 In most cases it is unnecessary to **gunzip** a compressed file before reading the contents, because we can combine the command **zcat** with other commands in one go, as we’ll see in the next chapter.
@@ -978,7 +978,7 @@ In this section we have learned the following shell features:
 
 It’s now time to find your own sequence data file. Look under /mnt/s3fs/NERC_training/
 ```
-$ cd /mnt/s3fs/NERC_training/
+$ cd NERC_EcologicalGenomics
 $ ls
 ```
 
@@ -986,7 +986,6 @@ You’ll see demo_data and reference directories, as well as a **dated directory
 
 Answer the following without using the **gunzip** command. You will need to use **zcat** with a pipe to another command.
 1.	How many lines (and therefore sequence records) are in this FASTQ file?
-
 2.	What are the last 6 bases of the 100th sequence?
 
 ***
