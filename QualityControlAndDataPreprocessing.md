@@ -27,6 +27,7 @@ You should see a collection of files, including one that has been labelled with 
 We’ll make a ‘soft link’ to your data in your home directory to save copying across a large data file: 
 ```
 $ ln -sr NERC_EcologicalGenomics/june_2023/prom_data/raw_data/<YOUR_FASTQ_FILE>.fastq.gz NERC_EcologicalGenomics/QC
+```
 
 Let’s move to the directory “QC” and keep tidy any files we produce in this section:
 ```
