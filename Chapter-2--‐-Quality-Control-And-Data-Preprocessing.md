@@ -95,6 +95,6 @@ $ google-chrome NanoComp-report.html &
 ```
 
 ➔	**Spot the differences! Fill out the same metrics from the previous question and compare results.**<br />
-➔	**How big is the loss in the yield? **<br />
+➔	**How big is the loss in the yield?**<br />
 ➔	**What is our average quality now?**<br />
 
