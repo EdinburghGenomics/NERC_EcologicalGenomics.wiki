@@ -1,11 +1,14 @@
-# Phylogenetic Trees
-
 We know what we are working with, but how does our sequence compare to others? For this we are going to make a phylogenetic tree, using different methods. We will use a multiple sequence alignment and a k-mer based approach. We will take a look at IQ-Tree as well.
+
+
+## 1. Software
+
+
+## 2. Multiple Sequence Alignment
+
 ```
 $ cd NERC_training/phylogenetics
 ```
-
-## 1. Multiple Sequence Alignment
 
 We will start with the multiple sequence alignment. We have taken sequences from the public domain and created an alignment to save time. We can take a look at this alignment without adding our sequences first. 
 
@@ -39,7 +42,7 @@ We can make this multiple sequence alignment into a tree using UGENE. Right clic
 
 **Have you changed your mind on the species you are working on?**
 
-## 2. Kmer based approach
+## 3. Kmer based approach
 
 If your sequence might not have had the same orientation as the reference file, your tree might have not looked completely right. Multiple sequence alignments assume that your sequences are in the same order and have the same structure. This could cause issues, however there is a solution for that. We can use a kmer based approach. 
 ```
@@ -67,7 +70,7 @@ We can open this tree using UGENE or the interactive tree of life (https://itol.
 
 **Have you changed your mind on the species you are working on?**
 
-## 3. IQ-TREE
+## 4. IQ-TREE
 
 For the creation of trees, many different models could be used. These models have assumptions,  assumptions on the type of data you are working with and the relationships between sequences. When working with our data, we want the best fit, but not spend many hours going through different models and evaluating every model, seeing which would fit best. IQ-TREE tests a large number of different models on a multiple sequence alignment to determine which model would work best for the dataset. In this case we are working with DNA sequences, which means that IQ-TREE will test 286 different models, and tell us which one fits best with our data. 
 
