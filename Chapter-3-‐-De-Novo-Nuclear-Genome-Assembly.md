@@ -54,12 +54,12 @@ Run wtdbg2:
 $ wtdbg2 -i <YOUR_FASTQ_FILE> -o wtdbg2 -t 36 -x ont -g <estimated_genome_size>
 ```
 where,\
--i    Long reads sequences file (can be multiple)\
--o    Prefix of output files\
--t    Number of threads\
--x    ONT preset (sets other params like k-mer sizes,etc. accordingly)\
--g    Estimated genome size (We need to select this value from the table shown above. This should correspond to your\
-      barcode ID and can be specified as: 1.4g, 800m, etc.)
+-i &emsp; Long reads sequences file (can be multiple)\
+-o &emsp; Prefix of output files\
+-t &emsp; Number of threads\
+-x &emsp; ONT preset (sets other params like k-mer sizes,etc. accordingly)\
+-g &emsp; Estimated genome size (We need to select this value from the table shown above. This should correspond to your\
+&emsp;&emsp; barcode ID and can be specified as: 1.4g, 800m, etc.)
 
 The output of wtdbg2 will show a k-mer distribution. Take a look. 
 
