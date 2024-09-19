@@ -16,7 +16,7 @@ The ptGAUL pipeline includes three major parts: filtering long reads, setting th
 Along with the fastq file, other data that ptGAUL will require is the database.  For this purpose, we have selected one thousand random sequences from Refseq plastidDB available at -  https://ftp.ncbi.nlm.nih.gov/refseq/release/plastid/. You can find the downsampled version of the database as part of this GitHub repository.
 
 ```
-$ cd NERC_training/plastid_assembly/
+$ cd NERC_EcologicalGenomics/plastid_assembly/
 
 $ ls plastid_DB
 ```
@@ -26,12 +26,12 @@ $ ls plastid_DB
 ```
 $ ptGAUL.sh -l <FASTQ_FILE_PATH> -t 36 -o ptgaul -r plastid_DB/plastid_db_1K.fna
 ```
-where: 
--l Input fastq file
--r Plastid database
--t Number of threads
+where: <br />
+-l &emsp; Input fastq file <br />
+-r &emsp; Plastid database <br />
+-t &emsp; Number of threads <br />
 
-Don’t panic if you get: 
+Don’t panic if you get: <br />
 _Oops! Detect a weird result_
 
 Plastome can be linear, branched, or occasionally circular molecules. The circular molecules contain a large, inverted repeat (IR) and large and small single-copy regions (LSC and SSC). For such plastomes, they usually can have IR regions in different directions.  Considering this, if flye produces between 1-3 contigs, ptGAUL attempts to combine these contigs and create a circular genotype with IR given in a different direction.  If flye generates more than 3 contigs, the pipeline suggests manual checks before combining. 
@@ -74,8 +74,8 @@ $ cd quast_ptgaul
 $ google-chrome report.html 
 ```
 
-Usually, the stats for both paths are the same. 
-**What does yours look like?**
+Usually, the stats for both paths are the same. <br />
+➔	**What does yours look like?**
 
 
 
