@@ -4,9 +4,9 @@ We know what we are working with, but how does our sequence compare to others? F
 ## 1. Software
 
 * Ugene: https://ugene.net/
-* MAFFT:
-* SANS serif: 
-* IQ-tree
+* MAFFT: https://github.com/GSLBiotech/mafft
+* SANS serif: https://gitlab.ub.uni-bielefeld.de/gi/sans
+* IQ-tree: https://github.com/iqtree/iqtree2
 
 ## 2. Multiple Sequence Alignment
 
