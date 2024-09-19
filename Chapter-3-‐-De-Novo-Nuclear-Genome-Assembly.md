@@ -32,22 +32,22 @@ wtdbg2 has two key components: an assembler wtdbg2 and a consenser wtpoa-cns.
 
 wtdbg2 assembles raw reads and generates the contig layout and edge sequences in a file "prefix.ctg.lay.gz". In order to run this command, you need to use the trimmed fastq file you generated yesterday. Furthermore, one of the mandatory parameters the program requires is estimated genome size. You can select this from the table below based on the barcode number you used during the course. These genome size estimates are for the species we are analysing here (but not the same individuals) based on flow cytometry, a non-sequenced based method. These data were downloaded from the Kew Plant DNA C-value database (https://cvalues.science.kew.org/)   Note that these are haploid values,  which is the standard way to report genome sizes. 
 
-|Barcode number | Expected Genome Size - Reference | Expected Genome Size - April | Expected Genome size - June|
-|-- | --|--|--|
-|1 | 1.45 GB | 900 MB | 1.45 GB|
-|2 | 1.1 GB | 1.5 GB | 1.45 GB|
-|3 | 300 MB | 1.5 GB | 1.1 GB|
-|4 | | 600 MB | 1.1 GB|
-|5 | | 1.5 GB | 600 MB|
-|6 | 600 MB | 1.4 GB | 1.4 GB|
-|7 | 1.4 GB | 1.5 GB | 300 MB|
-|8 | 1.5 GB | 600 MB | 1.5 GB|
-|9 | | 300 MB | 1.5 GB|
-|10 | | 1.45 GB | 1.5 GB|
-|11 | 900 MB | 1.5 GB | 1.5 GB|
-|12 | | 1.1 GB | 900 MB|
-|13 | 1.5 GB | | 600 MB|
-|14 | 600 MB | | 1.5 GB|
+|Barcode number | Expected Genome Size - April | Expected Genome size - June|
+|-- |--|--|
+|1 | 900 MB | 1.45 GB|
+|2 | 1.5 GB | 1.45 GB|
+|3 | 1.5 GB | 1.1 GB|
+|4 | 600 MB | 1.1 GB|
+|5 | 1.5 GB | 600 MB|
+|6 | 1.4 GB | 1.4 GB|
+|7 | 1.5 GB | 300 MB|
+|8 | 600 MB | 1.5 GB|
+|9 | 300 MB | 1.5 GB|
+|10 | 1.45 GB | 1.5 GB|
+|11 | 1.5 GB | 1.5 GB|
+|12 | 1.1 GB | 900 MB|
+|13 | | 600 MB|
+|14 | | 1.5 GB|
 
 Run wtdbg2: 
 ```
