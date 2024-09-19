@@ -1,5 +1,3 @@
-# Plastid Assembly
-
 During this session you will learn to:
 * Generate a plastome assembly using ptGAUL
 * Visualize plastid assembly
