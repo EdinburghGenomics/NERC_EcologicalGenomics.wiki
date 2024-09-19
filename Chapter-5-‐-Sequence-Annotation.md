@@ -30,11 +30,10 @@ $ perl PGA.pl -r NERC_training/plastid_annotation/plastid_annotation_references/
 
 ```
 
-where,
-
--r is the folder containing reference genbank files
--t is the folder with the fasta sequences to be annotated
--out is the folder to which the results will be written
+where,<br />
+-r &emsp;&emsp; is the folder containing reference genbank files <br />
+-t &emsp;&emsp; is the folder with the fasta sequences to be annotated <br />
+-out &emsp; is the folder to which the results will be written <br />
 
 Once the tool is finished we can check the output folder, we should see our two sequences now are genbank files.
 
@@ -52,21 +51,21 @@ In UGENE, open the created annotation by clicking File → Open. Find your annot
 
 ![Annotated Plasmid](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/annotatedplastid.png?raw=true)
 
-**Open both created paths, can you find differences between these two paths looking at the annotations?**
+➔	**Open both created paths, can you find differences between these two paths looking at the annotations?**
 
 UGENE also has the option to create comparisons between two sequences using dotplots. For the creation of a dotplot you need two sequences, these will be compared to each other. In essence a dotplot will show you any position on the first genome which is similar to a position anywhere on the other genome as a dot, when positions do not match the graph will not show you anything. 
 Using the two different paths, create a dotplot by clicking Tools → Build dotplot. Select path1 and path2 as the two different sequences, make sure to use genbank files so you will also see the annotations for the sequences. Click next, check “Search inverted repeat” and click “OK”. You image should look something like this:
 
 ![Two Paths](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/twopaths.png?raw=true)
 
-**Can you see differences between the two paths? If so, what are the differences?**
+➔	**Can you see differences between the two paths? If so, what are the differences?**
 
 We want to see if our paths will have a similar pattern and order to previously published data. We have downloaded a reference to be able to compare our sequence to this reference.
 Once again go to Tools → Build dotplot. Select one of your sequences and the reference sequence (located at /NERC_training/plastid_annotation/plastid_annotation_references/Cotinus_coggygria_NC_054342.1.gb). Make sure to again check “Search inverted repeat” and in this case also set the identity to 90%. 
 
-**Are there differences between your sequence and the reference sequence?**
+➔	**Are there differences between your sequence and the reference sequence?**
 
-**Check both paths in this manner, does one seem more similar to the reference?**
+➔	**Check both paths in this manner, does one seem more similar to the reference?**
 
 Make a note of this, you will need it later on.  
 Do not worry if your sequences are different to the reference sequence, we can continue with these sequences. 
@@ -90,5 +89,5 @@ As a second identification method BLAST can be used (https://blast.ncbi.nlm.nih.
 
 ![BLAST results](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/blob/main/Images/blastresults.png?raw=true)
 
-If you have time, do the same for the rbcL gene, do the results match?
-**What species do you think you are working on? **
+If you have time, do the same for the rbcL gene, do the results match?<br />
+➔	**What species do you think you are working on?**
