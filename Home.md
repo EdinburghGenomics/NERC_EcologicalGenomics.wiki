@@ -1,9 +1,11 @@
 # NERC Advanced Training in Ecological Genomics - Bioinformatics
 
 This repository is part of the NERC Advanced Training in Ecological Genomics taught at the University of Edinburgh in 2023. 
-The documentation contains the bioinformatics part of the training and the files used during the training. 
+The documentation contains the lab and bioinformatics part of the training and the files used during the training. Both protocols can be downloaded from this repository or explored in the following pages. 
 
-The training consists of the following chapters:
+The full wet lab training can be explored on [Wet Lab Protocol](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/Wet-Lab-Protocol)
+
+The bioinformatics training consists of the following chapters:
 1. [Introduction to Linux](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/Chapter-1-%E2%80%90-Introduction-To-Linux)
 1. [Quality control and data preprocessing](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/Chapter-2-%E2%80%90-Quality-Control-And-Data-Preprocessing)
 1. [De Novo nuclear genome assembly](https://github.com/EdinburghGenomics/NERC_EcologicalGenomics/wiki/Chapter-3-%E2%80%90-De-Novo-Nuclear-Genome-Assembly)
